@@ -2,8 +2,11 @@ import { Formik, Field, Form } from "formik";
 import { Card } from "react-bootstrap";
 import { useNavigate } from "react-router-dom";
 import {fetchApicall} from "../../Service/service.api.call"
+import { Authcontext } from "../../Context/AuthContext";
+import { useContext } from "react";
 export default function Login() {
   const navi=useNavigate()
+  const {setLoginStatus}=useContext(Authcontext)
 
   return (
     <div className="p-5">
@@ -21,6 +24,7 @@ export default function Login() {
                 const response=await fetchApicall("auth/login","post",payload)
                 if(response&&response.token){
                   localStorage.setItem("token",response.token)
+                  setLoginStatus(true)
                   navi("/dashboard")
                 }
             } }

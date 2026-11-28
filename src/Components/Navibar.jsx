@@ -11,6 +11,12 @@ export default function Navibar(){
     navi("/login")
   }
 
+  const handlelogout=()=>{
+    setLoginStatus(false)
+    localStorage.removeItem("token")
+    navi("/home")
+  }
+
   return (
     <>
       <Navbar variant="dark" bg="dark">
@@ -29,7 +35,7 @@ export default function Navibar(){
             (
               <Button
                 variant="outline-danger" 
-                onClick={() => setLoginStatus(false)}
+                onClick={handlelogout}
               > Logout
               </Button>
             ) : 
