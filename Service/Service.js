@@ -1,23 +1,25 @@
 
-const baseUrl="https://fakestoreapi.com"
-export const postApicall =async (payload)=>{
-    try{
-        const url=baseUrl + "/users"
-        const option={
-        method:"POST",
-        headers:{
-            "Content-Type":"application/json"
-        },
-        body:JSON.stringify(payload)
+import { url,endpoint,options } from "../constant/constant";
+
+export const getEndpoint=(pathname)=>{
+    const path=pathname.includes("/")?pathname.split('/'):pathname
+    if(typeof path==="string"){
+        var endurl=`${url}${endpoint[path]}`
     }
-    const response=await fetch(url,option)
-    if(!response.ok){
-        throw new Error(`HTTP error: ${response.status}`);
+    else{
+        var endurl=`${url}${endpoint[path[0]]}/${path[1]}`
     }
-    const responseDta=await response.json()
-    return responseDta
+
+    return endurl;
+}
+
+export const getoptions=(method,body)=>{
+
+    options.method=method.toUpperCase()
+
+    if(method==="post"||method==="put"||method==="patch" && body!={}){
+        options.body=JSON.stringify(body)
     }
-    catch(error){
-        console.log("error==>",error)
-    }
+
+    return options;
 }

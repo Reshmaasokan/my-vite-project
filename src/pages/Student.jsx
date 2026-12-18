@@ -1,5 +1,6 @@
 import { Button } from "bootstrap"
 import { useState } from "react"
+import { fetchApicall } from "../../Service/ServiceCall"
 
 export default function Student(){
 
@@ -17,31 +18,20 @@ export default function Student(){
         const handleSubmit=async (e)=>{
         e.preventDefault()
             console.log("Submit button clicked!");
-            console.log("Sending student details:", details);
+            
+            try{
+                console.log("Sending student details:", details);
+                const reponse=await fetchApicall("students","post",details)
 
-        try {
-        const response = await fetch("http://localhost:8080/api/students", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify(details)
-        });
-
-            if (!response.ok) {
-                throw new Error("Request failed: " + response.status)
+                console.log("Response from spring boot:",reponse)
+                setDetails({});
+                e.target.reset();
             }
-
-        const data = await response.json();
-
-        console.log("Response from Spring Boot:", data);
-
-        setDetails({})
-        e.target.reset();
-
-    } catch (error) {
-        console.log("Error:", error);
-    }
+            catch(error){
+                console.log("submission failed",error)
+            }
+        
+        
 };
     return(
         <>
