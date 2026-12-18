@@ -2,13 +2,13 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import 'bootstrap/dist/css/bootstrap.min.css';
 import { useState } from 'react';
-import ProductList from './pages/ProductList'
+import Student from './pages/Student';
 
 
 
 function App(){
   const[show,setShow]=useState(true)
-  return <div>{show && <ProductList />}</div>;
+  return <div>{show && <Student />}</div>;
 }
 createRoot(document.getElementById('root')).render(
   <div>
