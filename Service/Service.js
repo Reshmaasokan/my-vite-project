@@ -19,7 +19,11 @@ export const getoptions=(method,body)=>{
 
     if(method==="post"||method==="put"||method==="patch" && body!={}){
         options.body=JSON.stringify(body)
+         return options;
+    }
+    else if(method==="delete"|| method==="get"){
+         return options;
     }
 
-    return options;
+   
 }

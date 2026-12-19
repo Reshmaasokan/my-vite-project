@@ -8,7 +8,7 @@ export const fetchApicall=async(path,method,body)=>{
             throw new Error("Request failed: " + response.status);
         }
 
-            const responsedata=await response.json()
+            const responsedata=await response.text()
             return responsedata;
     } catch (error) {
         console.log("error:::",error)

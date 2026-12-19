@@ -21,7 +21,7 @@ export default function Student(){
             
             try{
                 console.log("Sending student details:", details);
-                const reponse=await fetchApicall("students","post",details)
+                const reponse=await fetchApicall("students/105","delete",details)
 
                 console.log("Response from spring boot:",reponse)
                 setDetails({});
@@ -38,19 +38,25 @@ export default function Student(){
         <div className="h5 text-center fw-bold">Student form</div>
         <form onSubmit={handleSubmit}>
             <div className="container d-flex flex-column gap-3">
-                <div className="d-flex gap-2">
+
+                <div className="d-flex">
                     <label htmlFor="Name" className="form-label">Student Name</label>
-                    <input type="text" className="form-control" name="name" placeholder="enter student name" onChange={handlechange}></input>
+                    <input type="text" className="form-control" name="name" placeholder="enter student name" onChange={handlechange}/>
                 </div>
 
-                <div className="d-flex gap-2" >
+                <div className="d-flex" >
                     <label htmlFor="Age" className="form-label">Student Age</label>
-                    <input type="text" className="form-control" name="age" placeholder="enter student age" onChange={handlechange}></input>
+                    <input type="text" className="form-control" name="age" placeholder="enter student age" onChange={handlechange}/>
                 </div>
 
-                <div className="d-flex gap-2">
+                <div className="d-flex">
                     <label htmlFor="City" className="form-label">Student City</label>
-                    <input type="text" className="form-control" name="city" placeholder="enter student city" onChange={handlechange}></input>
+                    <input type="text" className="form-control" name="city" placeholder="enter student city" onChange={handlechange}/>
+                </div>
+
+                <div className="d-flex">
+                    <label htmlFor="dept" className="form-label">Student Department</label>
+                    <input type="text" className="form-control" name="dept" placeholder="Enter student city" onChange={handlechange}/>
                 </div>
 
                 <button type="submit" className="btn btn-primary">Submit</button>
