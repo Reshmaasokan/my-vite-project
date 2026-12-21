@@ -10,6 +10,7 @@ export const fetchApicall=async(path,method,body)=>{
 
             const responsedata=await response.json()
             console.log(response.status)
+            console.log(responsedata)
             return responsedata;
             
     } catch (error) {
