@@ -6,20 +6,7 @@ export default function StudentLogin(){
 
     const [details,setDetails]=useState({})
 
-    const [students,setStudents]=useState({})
-
     const navi=useNavigate()
-    const handleview=async()=>{
-        navi("/viewAll")
-        try{
-            const getresponse=await fetchApicall("studs","get")
-            console.log("Response from aspring boot",getresponse)
-            setStudents(getresponse.json())
-        }
-        catch(error){
-                console.log("Fetching failed",error)
-        }
-    }
 
     const handlechange=(e)=>{
         const fieldname=e.target.name
@@ -76,7 +63,7 @@ export default function StudentLogin(){
             </div>
         </form>
 
-        <div className="btn btn-primary m-5" onClick={handleview}>View Student</div>
+        <div className="btn btn-primary m-5" onClick={()=>navi("/viewAll")}>View Student</div>
 
         </>
     )
