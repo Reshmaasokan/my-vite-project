@@ -8,8 +8,10 @@ export const fetchApicall=async(path,method,body)=>{
             throw new Error("Request failed: " + response.status);
         }
 
-            const responsedata=await response.text()
+            const responsedata=await response.json()
+            console.log(response.status)
             return responsedata;
+            
     } catch (error) {
         console.log("error:::",error)
     }

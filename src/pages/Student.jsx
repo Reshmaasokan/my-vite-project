@@ -1,10 +1,23 @@
-import { Button } from "bootstrap"
 import { useState } from "react"
 import { fetchApicall } from "../../Service/ServiceCall"
+import { Button } from "bootstrap"
 
 export default function Student(){
 
     const [details,setDetails]=useState({})
+
+    const [students,setStudents]=useState({})
+
+    const handleview=async()=>{
+        try{
+            const getresponse=await fetchApicall("studs","get")
+            console.log("Response from aspring boot",getresponse)
+            setStudents(getresponse.json())
+        }
+        catch(error){
+                console.log("Fetching failed",error)
+        }
+    }
 
     const handlechange=(e)=>{
         const fieldname=e.target.name
@@ -15,13 +28,13 @@ export default function Student(){
         })
     }
 
-        const handleSubmit=async (e)=>{
+    const handleSubmit=async (e)=>{
         e.preventDefault()
             console.log("Submit button clicked!");
             
             try{
                 console.log("Sending student details:", details);
-                const reponse=await fetchApicall("students/105","delete",details)
+                const reponse=await fetchApicall("studs","post",details)
 
                 console.log("Response from spring boot:",reponse)
                 setDetails({});
@@ -30,8 +43,6 @@ export default function Student(){
             catch(error){
                 console.log("submission failed",error)
             }
-        
-        
 };
     return(
         <>
@@ -62,6 +73,9 @@ export default function Student(){
                 <button type="submit" className="btn btn-primary">Submit</button>
             </div>
         </form>
+
+        <div className="btn btn-primary m-5" onClick={handleview}>View Student</div>
+
         </>
     )
 }
