@@ -1,14 +1,16 @@
 import { useState } from "react"
 import { fetchApicall } from "../../Service/ServiceCall"
-import { Button } from "bootstrap"
+import { useNavigate } from "react-router-dom"
 
-export default function Student(){
+export default function StudentLogin(){
 
     const [details,setDetails]=useState({})
 
     const [students,setStudents]=useState({})
 
+    const navi=useNavigate()
     const handleview=async()=>{
+        navi("/viewAll")
         try{
             const getresponse=await fetchApicall("studs","get")
             console.log("Response from aspring boot",getresponse)
