@@ -1,0 +1,13 @@
+.login-container{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.login-form{
+    width:500px;
+    padding: 30px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+}

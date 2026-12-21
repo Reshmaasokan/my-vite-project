@@ -1,70 +1,35 @@
-import { useState } from "react"
-import { fetchApicall } from "../../Service/ServiceCall"
-import { useNavigate } from "react-router-dom"
+import "../Style/style.css"
+export default function StudentLogin() {
+  return (
+    <>
+      <div className="login-container">
+        <div className="login-form">
 
-export default function StudentLogin(){
+            <form>
+            <div className="m-3">
+              <div className="text-center h3">Student Login</div>
 
-    const [details,setDetails]=useState({})
+              <div className="d-flex gap-3 mt-3">
+                <label htmlFor="sname" className="form-label">Username</label>
+                <input type="text" className="form-control" id="sname" name="sname" />
+              </div>
 
-    const navi=useNavigate()
+              <div className="d-flex gap-3 mt-3">
+                <label htmlFor="spassword" className="form-label">Password</label>
+                <input type="password" className="form-control" id="spassword" name="spassword"/>
+              </div>
 
-    const handlechange=(e)=>{
-        const fieldname=e.target.name
-        const fieldvalue=e.target.value
-        setDetails({
-            ...details,
-            [fieldname]:fieldvalue
-        })
-    }
-
-    const handleSubmit=async (e)=>{
-        e.preventDefault()
-            console.log("Submit button clicked!");
-            
-            try{
-                console.log("Sending student details:", details);
-                const reponse=await fetchApicall("studs","post",details)
-
-                console.log("Response from spring boot:",reponse)
-                setDetails({});
-                e.target.reset();
-            }
-            catch(error){
-                console.log("submission failed",error)
-            }
-};
-    return(
-        <>
-        <div className="h5 text-center fw-bold">Student form</div>
-        <form onSubmit={handleSubmit}>
-            <div className="container d-flex flex-column gap-3">
-
-                <div className="d-flex">
-                    <label htmlFor="Name" className="form-label">Student Name</label>
-                    <input type="text" className="form-control" name="name" placeholder="enter student name" onChange={handlechange}/>
-                </div>
-
-                <div className="d-flex" >
-                    <label htmlFor="Age" className="form-label">Student Age</label>
-                    <input type="text" className="form-control" name="age" placeholder="enter student age" onChange={handlechange}/>
-                </div>
-
-                <div className="d-flex">
-                    <label htmlFor="City" className="form-label">Student City</label>
-                    <input type="text" className="form-control" name="city" placeholder="enter student city" onChange={handlechange}/>
-                </div>
-
-                <div className="d-flex">
-                    <label htmlFor="dept" className="form-label">Student Department</label>
-                    <input type="text" className="form-control" name="dept" placeholder="Enter student city" onChange={handlechange}/>
-                </div>
-
-                <button type="submit" className="btn btn-primary">Submit</button>
+              <div className="mt-3">
+                <button type="submit" className="btn btn-primary">
+                  Login
+                </button>
+              </div>
             </div>
-        </form>
+          </form>
 
-        <div className="btn btn-primary m-5" onClick={()=>navi("/viewAll")}>View Student</div>
-
-        </>
-    )
+        </div>
+          
+      </div>
+    </>
+  );
 }

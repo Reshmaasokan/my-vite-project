@@ -11,7 +11,10 @@ export default function Home(){
 
             <div>Welcome user</div>
 
-            <div className="btn btn-primary" onClick={()=>navi("/login")}>StudentLogin</div>
+            <div className="d-flex gap-5 mt-4">    
+                <button className="btn btn-primary" onClick={()=>navi("/studentlogin")}>Student Login</button>
+                <button className="btn btn-primary" onClick={()=>navi("/teacherlogin")}>Teacher Login</button>
+            </div>
 
         </>
     )
