@@ -22,7 +22,7 @@ export default function StudentRegister(){
             console.log("Submit button clicked!");
             try{
                 console.log("Sending student details:", details);
-                const reponse=await fetchApicall("studs/6","put",details)
+                const reponse=await fetchApicall("studs","post",details)
 
                 console.log("Response from spring boot:",reponse)
                 setDetails({});

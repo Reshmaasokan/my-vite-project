@@ -1,3 +1,17 @@
-import { useState } from "react";
+import {mainContext} from "./global-content"
+import useFetch from "../hook/fetchhk";
 
-const [student,setStudent]=useState([]);
+export default function Context({children}){
+
+const students=useFetch();
+
+
+return(
+    <mainContext.Provider value={students}>
+        {children}
+    </mainContext.Provider>
+    
+);
+}
+
+
