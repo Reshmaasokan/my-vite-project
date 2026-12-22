@@ -20,10 +20,9 @@ export default function StudentRegister(){
     const handleSubmit=async (e)=>{
         e.preventDefault()
             console.log("Submit button clicked!");
-            
             try{
                 console.log("Sending student details:", details);
-                const reponse=await fetchApicall("studs","post",details)
+                const reponse=await fetchApicall("studs/6","put",details)
 
                 console.log("Response from spring boot:",reponse)
                 setDetails({});

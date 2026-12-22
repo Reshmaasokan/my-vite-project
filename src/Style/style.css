@@ -11,3 +11,15 @@
     border: 1px solid #ddd;
     border-radius: 10px;
 }
+
+.table-border{
+    width: 600px;
+    background-color: aliceblue;
+}
+
+.table-align{
+    padding-top: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
